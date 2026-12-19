@@ -1,8 +1,12 @@
 const express = require('express');
-const { PORT } = require('./misc/constants');
+const { PORT } = require('./constants');
 const router = require('./routes');
 const { requestLogger, errorHandler } = require('./middleware');
 
+/**
+ * @description The configured Express application, which only starts listening when this file is run directly.
+ * @type {import('express').Express}
+ */
 const app = express();
 
 app.use(express.json());

@@ -11,13 +11,17 @@
  */
 
 const express = require('express');
+/**
+ * @description The Express router that serves every API route except `/` and `/webhooks/task-update`.
+ * @type {import('express').Router}
+ */
 const router = express.Router();
 const { db } = require('./DB');
 const { authenticate } = require('./auth');
 const UserController = require('./UserController');
 const { getTasks, getTaskById } = require('./get-tasks');
 const { validateEmail, isNonEmptyString } = require('./utils');
-const { VALID_TASK_STATUSES } = require('./misc/constants');
+const { VALID_TASK_STATUSES } = require('./constants');
 
 // ─── Health ──────────────────────────────────────────────────────────────────
 
@@ -322,6 +326,11 @@ router.delete('/tasks/:id/tags/:tagId', (req, res) => {
 
 // ─── Helper exported for projectHelpers.js (creates circular dep risk) ────────
 
+/**
+ * @description Lists all tasks in a project, newest first.
+ * @param {number} projectId - Project ID.
+ * @returns {Object[]} The project's task rows, or an empty array if there are none.
+ */
 function getTasksForProject(projectId) {
   return db.prepare('SELECT * FROM tasks WHERE project_id = ? ORDER BY created_at DESC').all(projectId);
 }

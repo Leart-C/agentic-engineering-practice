@@ -1,5 +1,15 @@
 const { db } = require('./DB');
 
+/**
+ * @description Lists tasks that match all of the given filters, newest first.
+ * @param {Object} [options] - Filters and paging options.
+ * @param {string} [options.status] - Only include tasks with this status.
+ * @param {number} [options.projectId] - Only include tasks in this project.
+ * @param {number} [options.assigneeId] - Only include tasks assigned to this user.
+ * @param {number} [options.limit=20] - Maximum number of tasks to return.
+ * @param {number} [options.offset=0] - Number of tasks to skip.
+ * @returns {Object[]} The matching task rows, or an empty array if there are none.
+ */
 function getTasks({ status, projectId, assigneeId, limit = 20, offset = 0 } = {}) {
   let query = 'SELECT * FROM tasks';
   const conditions = [];
@@ -26,6 +36,11 @@ function getTasks({ status, projectId, assigneeId, limit = 20, offset = 0 } = {}
   return db.prepare(query).all(params);
 }
 
+/**
+ * @description Fetches a task by ID, including its tags and its comments in oldest-first order.
+ * @param {number} id - Task ID.
+ * @returns {Object|null} The task row with added `tags` and `comments` arrays, or `null` if no task has that ID.
+ */
 function getTaskById(id) {
   const task = db.prepare('SELECT * FROM tasks WHERE id = ?').get(id);
   if (!task) return null;

@@ -1,6 +1,5 @@
 /**
- * Converts a date value to an ISO 8601 string in UTC.
- *
+ * @description Converts a date value to an ISO 8601 string in UTC.
  * @param {string|number|Date|null|undefined} dateStr - Date to convert, in any form the `Date` constructor accepts.
  * @returns {string|null} The ISO 8601 string, or `null` if the input is falsy or not a valid date.
  */
@@ -11,22 +10,18 @@ function formatDate(dateStr) {
 }
 
 /**
- * Converts a string to a slug: lowercases it, replaces each run of whitespace with
- * a hyphen, and removes any character other than ASCII letters, digits, `_` and `-`.
- *
+ * @description Converts a string to a lowercase slug with whitespace replaced by hyphens.
  * @param {string} str - Text to convert.
- * @returns {string} The slug. Empty if no characters remain.
+ * @returns {string} The slug, containing only ASCII letters, digits, `_` and `-`; empty if no characters remain.
  */
 function slugify(str) {
   return str.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
 }
 
 /**
- * Shortens a string to a maximum length and appends `...` if anything was cut.
- * The ellipsis is not counted in `len`, so a truncated result is `len + 3` characters long.
- *
+ * @description Shortens a string to a maximum length and appends `...` if anything was cut.
  * @param {string|null|undefined} str - Text to shorten.
- * @param {number} len - Maximum number of characters to keep from `str`.
+ * @param {number} len - Maximum number of characters to keep from `str`, not counting the `...`.
  * @returns {string|null|undefined} The shortened string, or `str` unchanged if it is falsy or already fits.
  */
 function truncate(str, len) {
@@ -35,9 +30,7 @@ function truncate(str, len) {
 }
 
 /**
- * Checks whether a value has the basic shape of an email address (`name@domain.tld`,
- * with no whitespace and a single `@`). This is not full RFC 5322 validation.
- *
+ * @description Checks whether a value has the basic shape of an email address, without full RFC 5322 validation.
  * @param {string} email - Value to check.
  * @returns {boolean} `true` if the value looks like an email address, otherwise `false`.
  */
@@ -46,8 +39,7 @@ function validateEmail(email) {
 }
 
 /**
- * Checks whether a value is a string containing at least one non-whitespace character.
- *
+ * @description Checks whether a value is a string containing at least one non-whitespace character.
  * @param {*} val - Value to check.
  * @returns {boolean} `true` if the value is a non-blank string, otherwise `false`.
  */
@@ -56,13 +48,11 @@ function isNonEmptyString(val) {
 }
 
 /**
- * Builds the pagination metadata for a paged result set.
- *
+ * @description Builds the pagination metadata for a paged result set.
  * @param {number} total - Total number of items across all pages.
  * @param {number} page - Current page number.
- * @param {number} pageSize - Number of items per page. Must be non-zero for a finite `totalPages`.
- * @returns {{total: number, page: number, pageSize: number, totalPages: number}} The inputs plus the
- *   total page count, rounded up.
+ * @param {number} pageSize - Number of items per page; must be non-zero for a finite `totalPages`.
+ * @returns {{total: number, page: number, pageSize: number, totalPages: number}} The inputs plus the total page count, rounded up.
  */
 function buildPaginationMeta(total, page, pageSize) {
   return {
@@ -74,11 +64,9 @@ function buildPaginationMeta(total, page, pageSize) {
 }
 
 /**
- * Parses a value as a base-10 integer, returning a fallback if it can't be parsed.
- * Follows `parseInt` rules, so trailing non-numeric text is ignored (`'12abc'` gives `12`).
- *
+ * @description Parses a value as a base-10 integer, returning a fallback if it can't be parsed.
  * @template T
- * @param {*} val - Value to parse.
+ * @param {*} val - Value to parse; trailing non-numeric text is ignored, so `'12abc'` gives `12`.
  * @param {T} fallback - Value to return when parsing fails.
  * @returns {number|T} The parsed integer, or `fallback`.
  */
